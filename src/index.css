@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+body {
+  background-color: #0f172a; /* slate-900 */
+  color: white;
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer utilities {
+  .animate-breathe {
+    animation: breathe 6s ease-in-out infinite;
+  }
+  .animate-breathe-delayed {
+    animation: breathe 6s ease-in-out infinite 3s;
+  }
+}
+
+@layer components {
+  .wheel-segment-active {
+    fill: rgba(6, 182, 212, 0.4) !important;
+    stroke: rgba(6, 182, 212, 1) !important;
+    filter: drop-shadow(0 0 16px rgba(6, 182, 212, 0.6));
+    transform: scale(1.03);
+    transform-origin: center;
+  }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(6, 182, 212, 0.05)); }
+  50% { transform: scale(1.02); filter: drop-shadow(0 0 25px rgba(6, 182, 212, 0.25)); }
+}
